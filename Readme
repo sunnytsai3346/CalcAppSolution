@@ -1,0 +1,21 @@
+dotnet new sln -n CalcAppSolution
+dotnet new webapi -n CalcApp
+
+dotnet new xunit -n CalcAppTests
+dotnet sln add CalcApp/CalcApp.csproj
+dotnet sln add CalcAppTests/CalcAppTests.csproj
+dotnet sln list
+
+cd CalcAppTests
+dotnet add reference ../CalcApp/CalcApp.csproj
+
+dotnet add package Microsoft.AspNetCore.Mvc.Testing
+dotnet add package RestSharp
+dotnet add package FluentAssertions
+dotnet add package Microsoft.NET.Test.Sdk
+
+#run Test
+dotnet restore
+dotnet build
+dotnet test
+
